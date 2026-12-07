@@ -26,11 +26,10 @@ jobs:
 
       - name: Build EXE
         run: |
-          pyinstaller --onefile --windowed --name JEFLUVMENOT app.py
+          pyinstaller --onefile --windowed --add-data "background.png;." --name JEFLUVMENOT app.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: JEFLUVMENOT-Windows-EXE
           path: dist/JEFLUVMENOT.exe
-

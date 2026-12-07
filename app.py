@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox
-import subprocess, ctypes, os, json, datetime, winreg
+import subprocess, ctypes, os, json, datetime, winreg, sys
+from PIL import Image, ImageTk
 
 APP='JEFLUVMENOT'
 BG='#070b12'; PANEL='#101a28'; CYAN='#19c8ff'; TEXT='#eaf6ff'; MUTED='#8aa3b8'
@@ -61,11 +62,22 @@ def start_optimizations():
     apply_windows(); apply_mouse(); apply_keyboard(); apply_network()
     messagebox.showinfo(APP, f'การปรับแต่งเสร็จแล้ว\nสำรองค่าบางส่วนไว้ที่:\n{folder}\n\nหมายเหตุ: ค่า Jumbo Frame/Buffer จะเปลี่ยนเฉพาะเมื่อไดรเวอร์รองรับ และอาจต้องรีสตาร์ตเครื่องหรืออะแดปเตอร์')
 
-root=tk.Tk(); root.title(APP); root.geometry('900x600'); root.minsize(760,520); root.configure(bg=BG)
+root=tk.Tk(); root.title(APP); root.geometry('1100x760'); root.minsize(820,620); root.configure(bg=BG)
 root.option_add('*Font',('Segoe UI',10))
-header=tk.Frame(root,bg=BG); header.pack(fill='x',padx=32,pady=(26,12))
-tk.Label(header,text='JEFLUVMENOT',font=('Segoe UI',25,'bold'),fg=CYAN,bg=BG).pack(anchor='w')
-tk.Label(header,text='WINDOWS • NETWORK • MOUSE • KEYBOARD • FIVEM',font=('Segoe UI',9),fg=MUTED,bg=BG).pack(anchor='w',pady=(3,0))
+# User wallpaper displayed as a banner and bundled into the EXE.
+_base = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+_wall = os.path.join(_base, 'background.png')
+try:
+    _img = Image.open(_wall).convert('RGB')
+    _img.thumbnail((1500, 260), Image.Resampling.LANCZOS)
+    _photo = ImageTk.PhotoImage(_img)
+    banner = tk.Label(root, image=_photo, bg=BG, bd=0)
+    banner.image = _photo
+    banner.pack(fill='x', padx=20, pady=(14, 4))
+except Exception:
+    header=tk.Frame(root,bg=BG); header.pack(fill='x',padx=32,pady=(26,12))
+    tk.Label(header,text='JEFLUVMENOT',font=('Segoe UI',25,'bold'),fg=CYAN,bg=BG).pack(anchor='w')
+    tk.Label(header,text='WINDOWS • NETWORK • MOUSE • KEYBOARD • FIVEM',font=('Segoe UI',9),fg=MUTED,bg=BG).pack(anchor='w',pady=(3,0))
 body=tk.Frame(root,bg=PANEL,highlightbackground='#1b3449',highlightthickness=1); body.pack(fill='both',expand=True,padx=32,pady=14)
 tk.Label(body,text='OPTIMIZATION CONTROL',font=('Segoe UI',16,'bold'),fg=TEXT,bg=PANEL).pack(anchor='w',padx=28,pady=(26,8))
 tk.Label(body,text='กด START เพื่อใช้การตั้งค่าที่เลือกไว้',fg=MUTED,bg=PANEL).pack(anchor='w',padx=28)
